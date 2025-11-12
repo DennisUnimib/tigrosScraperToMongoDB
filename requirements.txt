@@ -1,0 +1,5 @@
+selenium==4.38.0
+chromedriver-py==142.0.7444.61
+pymongo==4.15.3
+requests==2.32.4
+tqdm==4.67.1
