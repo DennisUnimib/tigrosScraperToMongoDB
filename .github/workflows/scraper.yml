@@ -1,0 +1,50 @@
+name: Tigros Product Scraper
+
+on:
+  schedule:
+    # Esegui ogni giorno alle 6:00 UTC (7:00/8:00 ora italiana)
+    - cron: '0 6 * * *'
+  workflow_dispatch:  # Permette esecuzione manuale
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+
+    - name: Install system dependencies
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y wget curl unzip
+        wget https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
+        sudo dpkg -i google-chrome-stable_current_amd64.deb || sudo apt-get install -f -y
+
+    - name: Install Python dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install selenium chromedriver-py pymongo requests tqdm
+
+    - name: Run scraper
+      env:
+        TIGROS_EMAIL: ${{ secrets.TIGROS_EMAIL }}
+        TIGROS_PASSWORD: ${{ secrets.TIGROS_PASSWORD }}
+        MONGODB_URI: ${{ secrets.MONGODB_URI }}
+      run: |
+        python scraper.py
+
+    - name: Upload logs
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: scraper-logs
+        path: |
+          *.png
+          *.log
+        retention-days: 7
