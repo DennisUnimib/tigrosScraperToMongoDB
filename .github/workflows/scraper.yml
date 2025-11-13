@@ -2,8 +2,8 @@ name: Tigros Product Scraper
 
 on:
   schedule:
-    # Esegui ogni giorno alle 6:00 UTC (7:00/8:00 ora italiana)
-    - cron: '0 6 * * *'
+    # Esegui ogni giorno alle 3:00 UTC (4:00/5:00 ora italiana)
+    - cron: '0 3 * * *'
   workflow_dispatch:  # Permette esecuzione manuale
 
 jobs:
